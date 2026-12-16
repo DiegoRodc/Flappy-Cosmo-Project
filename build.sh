@@ -9,7 +9,7 @@ python -m pygbag --build --ume_block 0 --title "Flappy Cosmo" FreeCoding
 WEB=FreeCoding/build/web
 cp deploy/_headers "$WEB/_headers"
 
-# "Tap to start" hint for phones (see deploy/tap-hint.js)
-cp deploy/tap-hint.js "$WEB/tap-hint.js"
-sed -i 's|</body>|<script src="tap-hint.js"></script></body>|' "$WEB/index.html"
-grep -q 'tap-hint.js' "$WEB/index.html"
+# Fit-to-screen and "tap to start" tweaks for phones (see deploy/mobile.js)
+cp deploy/mobile.js "$WEB/mobile.js"
+sed -i 's|</body>|<script src="mobile.js"></script></body>|' "$WEB/index.html"
+grep -q 'mobile.js' "$WEB/index.html"
