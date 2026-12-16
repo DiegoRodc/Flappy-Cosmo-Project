@@ -4,6 +4,8 @@
 set -euo pipefail
 
 python -m pip install --quiet "pygbag==0.9.2"
-python -m pygbag --build --ume_block 0 --title "Flappy Cosmo" FreeCoding
+# Browsers (phones especially) need one tap before the game can start, so
+# keep pygbag's default "tap to start" prompt instead of a blank screen.
+python -m pygbag --build --title "Flappy Cosmo" FreeCoding
 
 cp deploy/_headers FreeCoding/build/web/_headers
