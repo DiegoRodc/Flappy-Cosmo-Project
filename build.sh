@@ -4,8 +4,12 @@
 set -euo pipefail
 
 python -m pip install --quiet "pygbag==0.9.2"
-# Browsers (phones especially) need one tap before the game can start, so
-# keep pygbag's default "tap to start" prompt instead of a blank screen.
-python -m pygbag --build --title "Flappy Cosmo" FreeCoding
+python -m pygbag --build --ume_block 0 --title "Flappy Cosmo" FreeCoding
 
-cp deploy/_headers FreeCoding/build/web/_headers
+WEB=FreeCoding/build/web
+cp deploy/_headers "$WEB/_headers"
+
+# "Tap to start" hint for phones (see deploy/tap-hint.js)
+cp deploy/tap-hint.js "$WEB/tap-hint.js"
+sed -i 's|</body>|<script src="tap-hint.js"></script></body>|' "$WEB/index.html"
+grep -q 'tap-hint.js' "$WEB/index.html"
