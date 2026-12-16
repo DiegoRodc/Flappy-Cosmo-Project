@@ -1,0 +1,9 @@
+// Cloudflare Workers config for the browser version of the game.
+// Build command: bash build.sh   (pygbag outputs to FreeCoding/build/web)
+{
+  "name": "flappy-cosmo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./FreeCoding/build/web"
+  }
+}

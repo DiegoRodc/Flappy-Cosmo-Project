@@ -1,13 +1,15 @@
-# BYU Flappy Bird
+# Flappy Cosmo
 
-A Python-based recreation of the classic Flappy Bird game with a BYU theme. Players control Cosmo the Cougar, navigating through obstacles while avoiding collisions with pipes and the ground.
+A BYU-themed side-scrolling arcade game written in Python with Pygame. Players guide Cosmo the Cougar through Lavell Edwards Stadium, flying between the stadium pillars without hitting them or the ground.
+
+**▶ Play it in your browser: [cosmo.diego-orozco.com](https://cosmo.diego-orozco.com)**
 
 The project was developed as a personal programming project to explore game development concepts and gain hands-on experience with Python and Pygame.
 
 ## Overview
 
 The game features:
-- Custom BYU-themed graphics and game assets.
+- Custom BYU-themed graphics, with stadium pillars drawn in code.
 - Player movement with gravity-based physics and keyboard-controlled jumping.
 - Randomized obstacle generation.
 - Collision detection between the player, obstacles, and environment.
@@ -23,8 +25,8 @@ The game features:
 
 | Key | Action |
 |---|---|
-| `SPACE` | Start the game / Make Cosmo jump |
-| `R` | Restart after a game over |
+| `SPACE` / click / tap | Start the game / Make Cosmo jump |
+| `R` / click / tap | Restart after a game over |
 
 ## Installation and Execution
 
@@ -38,13 +40,13 @@ The game features:
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+   git clone https://github.com/DiegoRodc/Flappy-Cosmo-Project.git
    ```
 
 2. Navigate to the project directory:
 
    ```bash
-   cd YOUR-REPOSITORY
+   cd Flappy-Cosmo-Project/FreeCoding
    ```
 
 3. Install the required dependency:
@@ -62,18 +64,21 @@ The game features:
 ## Project Structure
 
 ```
-BYU-Flappy-Bird/
-├── images/
-│   ├── cosmo.png
-│   ├── stadium2.png
-│   ├── ground1.png
-│   ├── pipe_top.png
-│   ├── pipe_bottom.png
-│   ├── start2.png
-│   └── game_over.png
-├── main.py
+Flappy-Cosmo-Project/
+├── FreeCoding/
+│   ├── images/          # Cosmo, stadium background, ground
+│   └── main.py          # The game
+├── build.sh             # Browser build (pygbag)
+├── deploy/_headers      # Security headers for the hosted version
+├── wrangler.jsonc       # Cloudflare Workers hosting config
 └── README.md
 ```
+
+## Browser Version
+
+The same `main.py` runs in the browser through [pygbag](https://github.com/pygame-web/pygbag), which packages the game for Python compiled to WebAssembly. The game loop is `async` and yields once per frame with `await asyncio.sleep(0)`, so the browser stays responsive, and it also accepts mouse clicks and touch so it works on phones.
+
+`build.sh` builds it (`FreeCoding/build/web`), and Cloudflare Workers hosts it at [cosmo.diego-orozco.com](https://cosmo.diego-orozco.com), rebuilding automatically on every push.
 
 ## Technical Concepts
 
